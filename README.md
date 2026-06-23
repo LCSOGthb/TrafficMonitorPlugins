@@ -1,4 +1,4 @@
-# TrafficMonitorPlugins
+# TrafficMonitorPlugins 社区版
 这是用于[TrafficMonitor](https://github.com/zhongyang219/TrafficMonitor)的插件。
 
 ## 插件下载
