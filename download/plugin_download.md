@@ -56,15 +56,17 @@
 
 ### WeatherPro
 
-![img-weather-pro](images/img-weather-pro.png)
+![img-weather-pro](images/img-weather-pro-v1.0.png)
 
-用于显示天气的插件。支持网页抓取与和风天气API两种数据源。
+用于显示天气的插件。支持多种数据源和丰富的配置选项。
 
 * 作者：[Haojia521](https://github.com/Haojia521)
 
-* 主页：[Haojia521/TrafficMonitorPlugins (github.com)](https://github.com/Haojia521/TrafficMonitorPlugins)
-
-* 下载链接：[WeatherPro-releases](https://github.com/Haojia521/TrafficMonitorPlugins/releases)
+* 下载链接：
+  
+  Github: https://github.com/Haojia521/TMP-WeatherPro/releases
+  
+  Gitee: https://gitee.com/Haojia521/TMP-WeatherPro/releases
 
 ---
 
@@ -258,6 +260,16 @@
 * 主页：[byLennert/IPLocation_for_TrafficMonitor: a tool for TrafficMonitor to show current ip and region.](https://github.com/byLennert/IPLocation_for_TrafficMonitor)
 * 下载链接：[Releases · byLennert/IPLocation_for_TrafficMonitor](https://github.com/byLennert/IPLocation_for_TrafficMonitor/releases)
 
+### IPRegionMon
+
+一个用于 TrafficMonitor 的插件，显示当前公网 IP 与地区信息，支持代理出口对比与自定义测延迟目标。
+
+![](https://private-user-images.githubusercontent.com/118657956/485441173-50a8f5fc-4a52-4051-8378-bc267fb93dec.png?jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmF3LmdpdGh1YnVzZXJjb250ZW50LmNvbSIsImtleSI6ImtleTUiLCJleHAiOjE3ODQxMDM5MjYsIm5iZiI6MTc4NDEwMzYyNiwicGF0aCI6Ii8xMTg2NTc5NTYvNDg1NDQxMTczLTUwYThmNWZjLTRhNTItNDA1MS04Mzc4LWJjMjY3ZmI5M2RlYy5wbmc_WC1BbXotQWxnb3JpdGhtPUFXUzQtSE1BQy1TSEEyNTYmWC1BbXotQ3JlZGVudGlhbD1BS0lBVkNPRFlMU0E1M1BRSzRaQSUyRjIwMjYwNzE1JTJGdXMtZWFzdC0xJTJGczMlMkZhd3M0X3JlcXVlc3QmWC1BbXotRGF0ZT0yMDI2MDcxNVQwODIwMjZaJlgtQW16LUV4cGlyZXM9MzAwJlgtQW16LVNpZ25hdHVyZT04ZGEwMTc4MWQ4MTgxZmEyMzcwMjNhYmNmMjMwNTViNGI0OTc2MzY0NjU4NzFlNmY4NmNiZmY0YWZiOWRhODU5JlgtQW16LVNpZ25lZEhlYWRlcnM9aG9zdCZyZXNwb25zZS1jb250ZW50LXR5cGU9aW1hZ2UlMkZwbmcifQ.7V-QCJT2nW-Khip2JHZ06JAWoBrO_sk-uFmtDZIX4vM)
+
+* 作者：[AHLLX](https://github.com/AHLLX)
+* 主页：[AHLLX/IPRegionMon-For-TrafficMonitor: 一个用于 TrafficMonitor 的插件，显示当前公网 IP 与地区信息，支持代理出口对比与自定义测延迟目标。](https://github.com/AHLLX/IPRegionMon-For-TrafficMonitor)
+* 下载链接：https://github.com/AHLLX/IPRegionMon-For-TrafficMonitor/releases/latest
+
 ### Ping Plugin
 
 A plugin for [TrafficMonitor](https://github.com/zhongyang219/TrafficMonitor) that displays **real-time ping latency** to a configurable host directly in your Windows taskbar.
@@ -268,7 +280,54 @@ A plugin for [TrafficMonitor](https://github.com/zhongyang219/TrafficMonitor) th
 * 主页：[wwwroot/TrafficMonitorPingPlugin: A TrafficMonitor plugin to display ping latency to configurable hosts (e.g. google.com)](https://github.com/wwwroot/TrafficMonitorPingPlugin)
 * 下载链接：[Releases · wwwroot/TrafficMonitorPingPlugin](https://github.com/wwwroot/TrafficMonitorPingPlugin/releases)
 
+### ProcessNetMonitor
 
+显示每个进程的网络速度，参考火绒流量悬浮窗风格。
 
+![](https://github.com/deYangar/ProcessNetMonitor/blob/master/docs/screenshot-main.jpg)
 
+![](https://github.com/deYangar/ProcessNetMonitor/raw/master/docs/screenshot-detail-realtime.jpg)
+
+* 作者：[deYangar](https://github.com/deYangar)
+* 主页：[deYangar/ProcessNetMonitor: TrafficMonitor 的插件，显示每个进程的网络速度，参考火绒流量悬浮窗风格。TrafficMonitor plugin: per-process network speed with rich tooltip popup](https://github.com/deYangar/ProcessNetMonitor)
+* 下载链接：https://github.com/deYangar/ProcessNetMonitor/releases/latest
+
+### TrafficMonitor AI Usage Limits
+
+这是一个用于 Windows [TrafficMonitor](https://github.com/zhongyang219/TrafficMonitor) 的插件，可以在任务栏中显示 Claude 和 Codex 的用量限制状态。 发布包包含 `ClaudeUsagePlugin.dll` 和随插件附带的 helper 文件。在 TrafficMonitor 中，插件显示为 `AI Usage Limits`。
+
+![](https://github.com/bemaru/trafficmonitor-ai-usage-plugin/raw/main/docs/images/trafficmonitor-taskbar-compact.png)
+
+* 作者：[bemaru](https://github.com/bemaru)
+* 主页：[trafficmonitor-ai-usage-plugin/README.zh-CN.md at main · bemaru/trafficmonitor-ai-usage-plugin](https://github.com/bemaru/trafficmonitor-ai-usage-plugin/blob/main/README.zh-CN.md)
+* 下载链接：https://github.com/bemaru/trafficmonitor-ai-usage-plugin/releases/latest
+
+### CodexUsage TrafficMonitor 插件
+
+这是一个 TrafficMonitor 插件，用于从 ChatGPT 的用量接口获取并显示 Codex 剩余用量。
+
+![](https://github.com/HCLonely/TrafficMonitor_Codex_Plugin/raw/main/example2.png)
+
+* 作者：[HCLonely](https://github.com/HCLonely)
+* 主页：[HCLonely/TrafficMonitor_Codex_Plugin: TrafficMonitor的Codex用量显示插件](https://github.com/HCLonely/TrafficMonitor_Codex_Plugin)
+* 下载链接：https://github.com/HCLonely/TrafficMonitor_Codex_Plugin/releases/latest
+
+### BatteryTime - TrafficMonitor 电池剩余时间插件
+
+用于在任务栏显示电池剩余时间的 TrafficMonitor 插件，支持进度条、自定义格式、深色/浅色模式自动适配。
+
+![](https://github.com/Mariomoprc/TrafficMonitorPlugins/raw/main/Plugins/BatteryTime/%E4%BB%BB%E5%8A%A1%E6%A0%8F.gif)
+
+* 作者：[Mariomoprc](https://github.com/Mariomoprc)
+* 主页：[Mariomoprc/TrafficMonitorPlugins](https://github.com/Mariomoprc/TrafficMonitorPlugins)
+* 下载链接：https://github.com/Mariomoprc/TrafficMonitorPlugins/releases/latest
+
+### TMFetchPlugin 通用 HTTP/JSON 数据抓取插件
+
+用于 [TrafficMonitor](https://github.com/zhongyang219/TrafficMonitor)的一个通用 HTTP / JSON 数据抓取插件。把任意 HTTP 接口返回的 JSON 字段显示到任务栏 / 主窗口，**一份 DLL + 一份配置就能搞定，无需再为每个 API 单独写插件**。
+
+* 作者：[bestK](https://github.com/bestK)
+* 主页：[bestK/TMFetchPlugin: Generic HTTP/JSON fetcher plugin for TrafficMonitor show any REST API field on the taskbar via a free-form template](https://github.com/bestK/TMFetchPlugin)
+* 下载链接：https://github.com/bestK/TMFetchPlugin/releases/latest
+* 相关链接：[[分享\] TMFetchPlugin 通用 HTTP/JSON 数据抓取插件 · Issue #2318 · zhongyang219/TrafficMonitor](https://github.com/zhongyang219/TrafficMonitor/issues/2318)
 

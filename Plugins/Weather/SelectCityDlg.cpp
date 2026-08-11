@@ -6,7 +6,6 @@
 #include "SelectCityDlg.h"
 #include "afxdialogex.h"
 #include "DataManager.h"
-#include "CityCode.h"
 
 
 // CSelectCityDlg 对话框
@@ -57,11 +56,11 @@ void CSelectCityDlg::ShowList()
         int i{};
         for (int index : m_search_result)
         {
-            if (index >= 0 && index < static_cast<int>(CityCode.size()))
+            if (index >= 0 && index < static_cast<int>(g_data.CityList().size()))
             {
-                const CityCodeItem& item{ CityCode[index] };
+                const CityCodeItem& item{ g_data.CityList()[index] };
                 m_list_ctrl.InsertItem(i, item.name.c_str());
-                m_list_ctrl.SetItemText(i, 1, item.code.c_str());
+                //m_list_ctrl.SetItemText(i, 1, item.code.c_str());
                 i++;
             }
         }
@@ -69,10 +68,10 @@ void CSelectCityDlg::ShowList()
     else
     {
         int i{};
-        for (const auto& item : CityCode)
+        for (const auto& item : g_data.CityList())
         {
             m_list_ctrl.InsertItem(i, item.name.c_str());
-            m_list_ctrl.SetItemText(i, 1, item.code.c_str());
+            //m_list_ctrl.SetItemText(i, 1, item.code.c_str());
             i++;
         }
     }
@@ -81,9 +80,9 @@ void CSelectCityDlg::ShowList()
 void CSelectCityDlg::QuickSearch(const std::wstring& key_word)
 {
     m_search_result.clear();
-    for (int i = 0; i < static_cast<int>(CityCode.size()); i++)
+    for (int i = 0; i < static_cast<int>(g_data.CityList().size()); i++)
     {
-        const auto& city = CityCode[i];
+        const auto& city = g_data.CityList()[i];
         if (city.name.find(key_word) != std::wstring::npos)
         {
             m_search_result.push_back(i);
@@ -111,11 +110,7 @@ BOOL CSelectCityDlg::OnInitDialog()
     CRect rect;
     m_list_ctrl.GetClientRect(rect);
     m_list_ctrl.SetExtendedStyle(LVS_EX_FULLROWSELECT | LVS_EX_GRIDLINES | LVS_EX_LABELTIP);
-    int width0, width1;
-    width0 = rect.Width() / 4;
-    width1 = rect.Width() - width0 - g_data.DPI(20) - 1;
-    m_list_ctrl.InsertColumn(0, g_data.StringRes(IDS_CITY), LVCFMT_LEFT, width0);
-    m_list_ctrl.InsertColumn(1, g_data.StringRes(IDS_CITY_CODE), LVCFMT_LEFT, width1);
+    m_list_ctrl.InsertColumn(0, g_data.StringRes(IDS_CITY), LVCFMT_LEFT, rect.Width() - g_data.DPI(20) - 1);
 
     m_search_edit.SetCueBanner(g_data.StringRes(IDS_INPUT_KEY_WORD));
     ShowList();

@@ -3,6 +3,7 @@
 #include "DataManager.h"
 #include <string>
 #include "../utilities/Common.h"
+#include "Weather.h"
 
 
 bool CHistoryWeatherMgr::Date::operator==(const Date& another) const
@@ -36,20 +37,26 @@ bool CHistoryWeatherMgr::Save() const
     // 构造CArchive对象
     CArchive ar(&file, CArchive::store);
     // 写版本号
-    const int version{ 0 };
+    const int version{ 1 };
     ar << version;
     // 写数据
     ar << static_cast<int>(m_history_weather_list.size());
     for (const auto& item : m_history_weather_list)
     {
-        ar << item.first.year
-            << item.first.month
-            << item.first.day
-            << item.second.type
-            << item.second.high_temp
-            << item.second.low_temp
-            << item.second.wind
-            ;
+        ar << item.first;
+        const auto& weather_list = item.second;
+        ar << static_cast<int>(weather_list.size());
+        for (const auto& weather : weather_list)
+        {
+            ar << weather.first.year
+                << weather.first.month
+                << weather.first.day
+                << weather.second.type
+                << weather.second.high_temp
+                << weather.second.low_temp
+                << weather.second.wind
+                ;
+        }
     }
     // 关闭CArchive对象
     ar.Close();
@@ -68,25 +75,37 @@ bool CHistoryWeatherMgr::Load()
         // 构造CArchive对象
         CArchive ar(&file, CArchive::load);
         // 读数据
-        int version{}, size{};
+        int version{};
         CString temp_str;
         try
         {
             ar >> version;
-            ar >> size;
-            for (int i{}; i < size; ++i)
+            if (version >= 1)
             {
-                Date date{};
-                ar >> date.year;
-                ar >> date.month;
-                ar >> date.day;
-                HistoryWeather list_item{};
-                ar >> list_item.type;
-                ar >> list_item.high_temp;
-                ar >> list_item.low_temp;
-                ar >> list_item.wind;
-                // 插入m_list
-                m_history_weather_list[date] = list_item;
+                int city_size{};
+                ar >> city_size;
+                for (int i{}; i < city_size; i++)
+                {
+                    CString city;
+                    ar >> city;
+                    int weather_size{};
+                    ar >> weather_size;
+                    std::map<Date, HistoryWeather> weather_map;
+                    for (int j{}; j < weather_size; j++)
+                    {
+                        Date date{};
+                        ar >> date.year;
+                        ar >> date.month;
+                        ar >> date.day;
+                        HistoryWeather list_item{};
+                        ar >> list_item.type;
+                        ar >> list_item.high_temp;
+                        ar >> list_item.low_temp;
+                        ar >> list_item.wind;
+                        weather_map[date] = list_item;
+                    }
+                    m_history_weather_list[city] = weather_map;
+                }
             }
         }
         catch (CArchiveException* exception)
@@ -102,50 +121,78 @@ bool CHistoryWeatherMgr::Load()
     return false;
 }
 
-void CHistoryWeatherMgr::AddWeatherInfo(CTime date, const WeatherInfo& weather_info)
+void CHistoryWeatherMgr::AddWeatherInfo(const CString& city, Date date, const WeatherInfo& weather_info)
 {
-    Date _date{};
-    _date.year = date.GetYear();
-    _date.month = date.GetMonth();
-    _date.day = date.GetDay();
-    HistoryWeather weather;
+    //先获取原有天气
+    HistoryWeather weather = m_history_weather_list[city][date];
     weather.type = weather_info.m_type.c_str();
-    weather.high_temp = _wtoi(weather_info.m_high.c_str());
-    weather.low_temp = _wtoi(weather_info.m_low.c_str());
+    if (!weather_info.m_high.empty())
+        weather.high_temp = weather_info.m_high.c_str();
+    if (!weather_info.m_low.empty())
+        weather.low_temp = weather_info.m_low.c_str();
     weather.wind = weather_info.m_wind.c_str();
-    m_history_weather_list[_date] = weather;
+    m_history_weather_list[city][date] = weather;
 }
 
-void CHistoryWeatherMgr::AddWeatherInfo(yyjson_val* forecast)
+void CHistoryWeatherMgr::AddWeatherInfo(const CString& city, yyjson_val* forecast)
 {
     if (forecast != nullptr)
     {
         //解析日期
         Date date{};
-        std::string str_date = utilities::JsonHelper::GetJsonString(forecast, "ymd");
+        std::string str_date = utilities::JsonHelper::GetJsonString(forecast, "date");
         std::vector<std::string> vec_date;
         utilities::StringHelper::StringSplit(str_date, '-', vec_date);
-        if (vec_date.size() > 0)
-            date.year = atoi(vec_date[0].c_str());
-        if (vec_date.size() > 1)
-            date.month = atoi(vec_date[1].c_str());
-        if (vec_date.size() > 2)
-            date.day = atoi(vec_date[2].c_str());
+        if (vec_date.size() < 3)
+            return;
+        date.year = atoi(vec_date[0].c_str());
+        date.month = atoi(vec_date[1].c_str());
+        date.day = atoi(vec_date[2].c_str());
 
         //解析天气
-        HistoryWeather weather;
-        weather.type = utilities::JsonHelper::GetJsonWString(forecast, "type").c_str();
-        weather.high_temp = _wtoi(utilities::JsonHelper::GetJsonWString(forecast, "high").substr(2).c_str());
-        weather.low_temp = _wtoi(utilities::JsonHelper::GetJsonWString(forecast, "low").substr(2).c_str());
-        //风向和风力
-        std::wstring fx = utilities::JsonHelper::GetJsonWString(forecast, "fx");
-        std::wstring fl = utilities::JsonHelper::GetJsonWString(forecast, "fl");
-        weather.wind = (fx + L' ' + fl).c_str();
-        m_history_weather_list[date] = weather;
+        WeatherInfo info;
+        CWeather::ParseWeatherInfo(info, forecast);
+
+        //如果当前日期的天气已存在且解析到的天气中缺失日间温度，则不添加到历史天气中
+        if (IsWeatherExist(city, date) && info.m_high.empty())
+            return;
+
+        AddWeatherInfo(city, date, info);
     }
 }
 
-const std::map<CHistoryWeatherMgr::Date, CHistoryWeatherMgr::HistoryWeather>& CHistoryWeatherMgr::GetHistoryWeather() const
+bool CHistoryWeatherMgr::IsWeatherExist(const CString& city, const Date& date) const
+{
+
+    auto iter = m_history_weather_list.find(city);
+    if (iter == m_history_weather_list.end())
+        return false;
+    auto iter_weather = iter->second.find(date);
+    if (iter_weather == iter->second.end())
+        return false;
+    if (!iter_weather->second.IsValid())
+        return false;
+    return true;
+}
+
+const CHistoryWeatherMgr::HistoryWeahterMap& CHistoryWeatherMgr::GetHistoryWeather() const
 {
     return m_history_weather_list;
+}
+
+CString CHistoryWeatherMgr::GetTemperatureString(const CString& low_temp, const CString& high_temp)
+{
+    if (low_temp.IsEmpty())
+        return high_temp + _T("℃");
+    if (high_temp.IsEmpty())
+        return low_temp + _T("℃");
+
+    CString str_temp;
+    str_temp.Format(_T("%s~%s℃"), low_temp.GetString(), high_temp.GetString());
+    return str_temp;
+}
+
+bool CHistoryWeatherMgr::HistoryWeather::IsValid() const
+{
+    return !type.IsEmpty() && !high_temp.IsEmpty() && !low_temp.IsEmpty();
 }

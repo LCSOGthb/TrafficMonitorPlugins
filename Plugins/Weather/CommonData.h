@@ -1,4 +1,4 @@
-#pragma once
+ï»¿#pragma once
 #include <string>
 class CommonData
 {
@@ -14,22 +14,22 @@ enum WeahterSelected
 
 struct SettingData
 {
-    int m_city_index{};                     //Ñ¡ÔñµÄ³ÇÊĞÔÚÁĞ±íÖĞµÄĞòºÅ
-    WeahterSelected m_weather_selected{};   //ÒªÏÔÊ¾µÄÌìÆø
-    bool m_show_weather_in_tooltips{};      //ÊÇ·ñÔÚÊó±êÌáÊ¾ÖĞÏÔÊ¾
+    int m_city_index{};                     //é€‰æ‹©çš„åŸå¸‚åœ¨åˆ—è¡¨ä¸­çš„åºå·
+    WeahterSelected m_weather_selected{};   //è¦æ˜¾ç¤ºçš„å¤©æ°”
+    bool m_show_weather_in_tooltips{};      //æ˜¯å¦åœ¨é¼ æ ‡æç¤ºä¸­æ˜¾ç¤º
     bool m_use_weather_icon{};
     //int m_display_width{};
-    bool auto_locate{};         //×Ô¶¯¶¨Î»
+    bool auto_locate{};         //è‡ªåŠ¨å®šä½
 };
 
-//Ò»¸öÌìÆøĞÅÏ¢
+//ä¸€ä¸ªå¤©æ°”ä¿¡æ¯
 struct WeatherInfo
 {
-    std::wstring m_type = L"--";         //ÌìÆøÀàĞÍ
-    std::wstring m_high = L"-¡æ";        //×î¸ßÎÂ¶È
-    std::wstring m_low = L"-¡æ";         //×îµÍÎÂ¶È
-    bool is_cur_weather{};                 //ÊÇ·ñÎªµ±Ç°ÎÂ¶È£¬Èç¹ûÎªtrue£¬Ôòm_lowÎŞĞ§
-    std::wstring m_wind;                //·çÏòºÍ·çÁ¦
+    std::wstring m_type = L"--";         //å¤©æ°”ç±»å‹
+    std::wstring m_high = L"-";        //æœ€é«˜æ¸©åº¦
+    std::wstring m_low = L"-";         //æœ€ä½æ¸©åº¦
+    bool is_cur_weather{};                 //æ˜¯å¦ä¸ºå½“å‰æ¸©åº¦ï¼Œå¦‚æœä¸ºtrueï¼Œåˆ™m_lowæ— æ•ˆ
+    std::wstring m_wind;                //é£å‘å’Œé£åŠ›
     std::wstring ToString() const;
     std::wstring ToStringTemperature() const;
 };

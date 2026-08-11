@@ -71,6 +71,7 @@
 #define IDI_UPDATE                      145
 #define IDD_DIALOG1                     146
 #define IDD_WEATHER_HISTORY_DIALOG      146
+#define IDR_CITY_LIST                   147
 #define IDC_CITY_EDIT                   1001
 #define IDC_CITY_LIST                   1005
 #define IDC_SELECT_CITY_BUTTON          1006
@@ -85,6 +86,7 @@
 #define IDC_AUTO_LOCATE_RESULT_STATIC   1015
 #define IDC_HELP_SYSLINK                1016
 #define IDC_LIST1                       1017
+#define IDC_CITY_COMBO                  1018
 #define ID_OPTIONS                      40001
 #define ID_1_40002                      40002
 #define ID_UPDATE_WEATHER               40003
@@ -95,7 +97,7 @@
 #ifndef APSTUDIO_READONLY_SYMBOLS
 #define _APS_NEXT_RESOURCE_VALUE        148
 #define _APS_NEXT_COMMAND_VALUE         40004
-#define _APS_NEXT_CONTROL_VALUE         1018
+#define _APS_NEXT_CONTROL_VALUE         1019
 #define _APS_NEXT_SYMED_VALUE           101
 #endif
 #endif
